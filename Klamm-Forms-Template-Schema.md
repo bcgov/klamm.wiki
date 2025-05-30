@@ -1,4 +1,5 @@
-# Forms Schema JSON [DRAFT 1.0]
+## Forms JSON Schema
+### Version 1.0
 
 Reference: [JSON Schema Specification](https://json-schema.org/specification)
 
