@@ -13,7 +13,7 @@ Klamm Full Article: [Doolittle Knowledge Base](https://knowledge.social.gov.bc.c
 
 ### [Forms](https://knowledge.social.gov.bc.ca/forms)
 
-* [Forms Redevelopment (2025)](https://github.com/bcgov/klamm/wiki/Forms-Redevelopment)
+* [Forms Redevelopment (2025)](https://github.com/bcgov/klamm/wiki/Klamm-Redevelopment)
 
 ### [Business Rules](https://thehive.apps.silver.devops.gov.bc.ca/)
 
