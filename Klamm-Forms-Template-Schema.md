@@ -1,8 +1,6 @@
 ## Forms JSON Schema
 ### Version 1.0
 
-Reference: [JSON Schema Specification](https://json-schema.org/specification)
-
 ```json
 {
     "$schema": "http://json-schema.org/draft-07/schema#",
@@ -413,3 +411,4 @@ Reference: [JSON Schema Specification](https://json-schema.org/specification)
     }
 }
 ```
+Reference: [JSON Schema Specification](https://json-schema.org/specification)
