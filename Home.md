@@ -9,7 +9,7 @@ Klamm is a Laravel/Filament web application developed for BC Gov SDPR, functioni
 
 Klamm Full Article: [Doolittle Knowledge Base](https://knowledge.social.gov.bc.ca/klamm)
 
-## Klamm Sections
+## Metadata Catalogues
 
 ### [Forms](https://knowledge.social.gov.bc.ca/forms)
 
