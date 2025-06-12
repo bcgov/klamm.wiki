@@ -2,30 +2,24 @@
 
 ```mermaid
 erDiagram
-    %% Main entities with vertical layout
     Form ||--o{ FormVersion : "has many"
-    %% FormVersion relationships
     FormVersion ||--o{ Element : "has many"
     FormVersion ||--o{ FormStyleSheet : "has many"
     FormVersion ||--o{ FormDeploymentDetail : "has many"
     FormVersion }o--o{ FormDataSource : "has many"
-    %% Element types (using labels to indicate inheritance)
     Element ||--o{ Container : "implements"
     Element ||--o{ Field : "implements"
-    %% FieldTemplate relationships
     FieldTemplate ||--o{ Field : "has many"
     FieldTemplate ||--o{ FieldValidation : "has many"
     FieldTemplate ||--o{ FieldValue : "has one"
     FieldTemplate ||--o{ FieldDateFormat : "has one"
     FieldTemplate ||--o{ SelectOption : "has many"
-    %% Element relationships
     Container ||--o{ Element : "contains"
     Element ||--o{ ElementValidation : "has many"
     Element ||--o{ ElementConditional : "has many"
     Field ||--o{ ElementValue : "has one"
     Field ||--o{ ElementDateFormat : "has one"
     Field ||--o{ SelectOptionInstance : "has many"
-    %% Entity definitions
     Form {
         int id PK
         string form_id "unique"
@@ -123,7 +117,7 @@ erDiagram
     Element ||--o{ Container : "implements"
     Element ||--o{ Field : "implements"
     %% BaseFieldType relationships (previously FieldTemplate)
-    BaseFieldType ||--o{ Field : "has many" %% Field references a BaseFieldType
+    BaseFieldType ||--o{ Field : "has many"
     %% Element relationships
     Container ||--o{ Element : "contains"
     Element ||--o{ ElementValidation : "has many"
@@ -165,7 +159,8 @@ erDiagram
         string environment "test|dev|prod"
         datetime deployed_at
     }
-    BaseFieldType["BaseFieldType [Abstract]"] { %% Renamed from FieldTemplate
+    %% Renamed from FieldTemplate
+    BaseFieldType["BaseFieldType [Abstract]"] { 
         int id PK
         string name "unique, camel_case"
         int data_type_id FK "check if used"
