@@ -111,13 +111,14 @@ erDiagram
     %% FormVersion relationships
     FormVersion ||--o{ Element : "has many"
     FormVersion ||--o{ FormStyleSheet : "has many"
+    FormVersion ||--o{ FormJavaScript : "has many" %% New: Link to JavaScript files
     FormVersion ||--o{ FormDeploymentDetail : "has many"
     FormVersion }o--o{ FormDataSource : "has many"
     %% Element types (using labels to indicate inheritance)
     Element ||--o{ Container : "implements"
     Element ||--o{ Field : "implements"
-    %% BaseFieldType relationships (previously FieldTemplate)
-    BaseFieldType ||--o{ Field : "has many"
+    %% ElementType relationships (replaces BaseFieldType, now linked directly to Element)
+    ElementType ||--o{ Element : "has many" %% Element has a specific ElementType
     %% Element relationships
     Container ||--o{ Element : "contains"
     Element ||--o{ ElementValidation : "has many"
@@ -159,17 +160,16 @@ erDiagram
         string environment "test|dev|prod"
         datetime deployed_at
     }
-    %% Renamed from FieldTemplate
-    BaseFieldType["BaseFieldType [Abstract]"] { 
+    ElementType["ElementType"] { %% Renamed from BaseFieldType, now central type catalog
         int id PK
-        string name "unique, camel_case"
-        int data_type_id FK "check if used"
+        string name "unique type name (e.g., 'text-input', 'textarea', 'container', 'heading', 'text-info')"
         string description
     }
     Element["Element [Abstract]"] {
         int id PK
         int form_version_id FK
         int parent_element_id FK "nullable"
+        int element_type_id FK "new field, links to ElementType"
         string uuid
         int order
         string label "renamed from custom_label"
@@ -190,15 +190,23 @@ erDiagram
     Field["Field [Element Implementation]"] {
         int id PK
         int element_id FK "references Element"
-        int base_field_type_id FK "renamed from field_template_id"
         string mask "renamed from custom_mask"
+        %% Removed: int base_field_type_id FK (type is now on Element)
     }
-FormStyleSheet {
+    FormStyleSheet {
         int id PK
         int form_version_id FK
         string path "uuid"
         string name
         string type "web|pdf"
+        string description
+        int order
+    }
+    FormJavaScript { %% New Entity
+        int id PK
+        int form_version_id FK
+        string path "uuid"
+        string name
         string description
         int order
     }
