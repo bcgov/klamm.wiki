@@ -111,14 +111,14 @@ erDiagram
     %% FormVersion relationships
     FormVersion ||--o{ Element : "has many"
     FormVersion ||--o{ FormStyleSheet : "has many"
-    FormVersion ||--o{ FormJavaScript : "has many" %% New: Link to JavaScript files
+    FormVersion ||--o{ FormJavaScript : "has many"
     FormVersion ||--o{ FormDeploymentDetail : "has many"
     FormVersion }o--o{ FormDataSource : "has many"
     %% Element types (using labels to indicate inheritance)
     Element ||--o{ Container : "implements"
     Element ||--o{ Field : "implements"
     %% ElementType relationships (replaces BaseFieldType, now linked directly to Element)
-    ElementType ||--o{ Element : "has many" %% Element has a specific ElementType
+    ElementType ||--o{ Element : "has many"
     %% Element relationships
     Container ||--o{ Element : "contains"
     Element ||--o{ ElementValidation : "has many"
@@ -160,7 +160,7 @@ erDiagram
         string environment "test|dev|prod"
         datetime deployed_at
     }
-    ElementType["ElementType"] { %% Renamed from BaseFieldType, now central type catalog
+    ElementType["ElementType"] {
         int id PK
         string name "unique type name (e.g., 'text-input', 'textarea', 'container', 'heading', 'text-info')"
         string description
@@ -202,7 +202,7 @@ erDiagram
         string description
         int order
     }
-    FormJavaScript { %% New Entity
+    FormJavaScript { 
         int id PK
         int form_version_id FK
         string path "uuid"
