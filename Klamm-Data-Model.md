@@ -193,13 +193,14 @@ erDiagram
         int base_field_type_id FK "renamed from field_template_id"
         string mask "renamed from custom_mask"
     }
-    FormStyleSheet {
+FormStyleSheet {
         int id PK
         int form_version_id FK
         string path "uuid"
         string name
         string type "web|pdf"
         string description
-        int
+        int order
+    }
 
 ```
