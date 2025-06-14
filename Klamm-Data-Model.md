@@ -1,5 +1,7 @@
 # Revised Data Model (Version 1)
 
+The revised Klamm data model organizes web form elements using a central **`FormElements`** table for common attributes and a polymorphic design to implement different element types (like text input or button). Each `FormElements` element dynamically links to its specific type  via `elementable_id` and `elementable_type` columns, storing unique properties in dedicated tables such as `TextareaInputFormElements`. Furthermore, a self-referencing `parent_id` within `FormElements` enables a flexible hierarchical structure, allowing specific elements to act as containers for other elements.
+
 ```mermaid
 erDiagram
     %% Main entities with vertical layout
