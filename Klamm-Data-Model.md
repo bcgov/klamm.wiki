@@ -215,7 +215,7 @@ erDiagram
     FormElements ||--o| NumberInputFormElements : "morphs to (if Number)"
     FormElements ||--o| DateSelectInputFormElements : "morphs to (if DateSelect)"
     FormElements ||--o| ButtonInputFormElements : "morphs to (if Button)"
-    FormElements ||--o| TextFormElements : "morphs to (if Text)"
+    FormElements ||--o| TextInputFormElements : "morphs to (if Text)"
     FormElements ||--o| HTMLFormElements : "morphs to (if HTML)"
 
 ```
