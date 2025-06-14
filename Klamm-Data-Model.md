@@ -1,4 +1,4 @@
-# # # Revised Data Model (Version 1)
+# Revised Data Model (Version 1)
 
 ```mermaid
 erDiagram
