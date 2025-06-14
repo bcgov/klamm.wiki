@@ -6,10 +6,10 @@ erDiagram
     Forms ||--o{ FormVersions : "has many"
     %% FormVersions relationships
     FormVersions ||--o{ FormElements : "has many"
-    FormVersions ||--o{ FormStylesheets : applied_to
+    FormVersions ||--o{ FormStylesheets : "applied to"
     FormVersions ||--o{ FormScripts : "has many"
-    FormStylesheets ||--o{ FormVersions : applied_to
-    FormScripts ||--o{ FormVersions : applied_to
+    FormStylesheets ||--o{ FormVersions : "applied to"
+    FormScripts ||--o{ FormVersions : "applied to"
     FormVersions ||--o{ FormDeployments : "has many"
     %% FormElement (using labels to indicate inheritance)
     FormElements ||--|o FormFieldDataBindings : "has one"
@@ -105,7 +105,9 @@ erDiagram
         uuid token
         string name
         int form_versions_id FK
-        int parent_id FK "nullable"
+        int parent_id FK "Nullable FK to FormElements.id (for hierarchical structure)"
+        int elementable_id FK "ID of element type"
+        string elementable_type "Class name of element type (e.g., 'ContainerFormElements')"
         string help_text
         string description
         boolean is_repeatable
@@ -117,7 +119,6 @@ erDiagram
     }
     TextInputFormElements {
         int id PK
-        int form_elements_id FK
         string placeholder_text
         string label
         boolean visible_label
@@ -127,13 +128,11 @@ erDiagram
     }
     CheckboxInputFormElements {
         int id PK
-        int form_elements_id FK
         string label
         boolean visible_label
     }
     SelectInputFormElements {
         int id PK
-        int form_elements_id FK
         string label
         boolean visible_label
     }
@@ -146,7 +145,6 @@ erDiagram
     }
     RadioInputFormElements {
         int id PK
-        int form_elements_id FK
         string label
         boolean visible_label
         string[] options
@@ -155,7 +153,6 @@ erDiagram
 
     TextareaInputFormElements {
         int id PK
-        int form_elements_id FK
         string name
         string placeholder_text
         string label
@@ -168,7 +165,6 @@ erDiagram
 
     NumberInputFormElements {
         int id PK
-        int form_elements_id FK
         string placeholder_text
         string label
         boolean visible_label
@@ -179,7 +175,6 @@ erDiagram
     }
     DateSelectInputFormElements {
         int id PK
-        int form_elements_id FK
         string placeholder_text
         string label
         boolean visible_label
@@ -192,25 +187,35 @@ erDiagram
     }
     ButtonInputFormElements {
         int id PK
-        int form_elements_id FK
         string label
         string button_type "submit|reset|button"
     }
     ContainerFormElements {
         int id PK
-        int form_elements_id FK
         string container_type "page|fieldset|section"
         boolean collapsible
         boolean collapsed_by_default
     }
-
     HTMLFormElements {
         int id PK
-        int form_elements_id FK
         string name
         string html_content "raw HTML to embed"
         string repeater_item_label
     }
     
+    %% Relationships
+
+    %% Self-referencing relationship for parent/child
+    FormElements o|--o{ FormElements : "can be parent/child of"
+
+    %% FormElements morphs to one of the specific types (Laravel Eloquent)
+    %% We represent it by showing the FK/type columns and multiple optional relationships.
+    FormElements ||--o| ContainerFormElements : "morphs to (if Container)"
+    FormElements ||--o| TextareaInputFormElements : "morphs to (if Textarea)"
+    FormElements ||--o| NumberInputFormElements : "morphs to (if Number)"
+    FormElements ||--o| DateSelectInputFormElements : "morphs to (if DateSelect)"
+    FormElements ||--o| ButtonInputFormElements : "morphs to (if Button)"
+    FormElements ||--o| TextFormElements : "morphs to (if Text)"
+    FormElements ||--o| HTMLFormElements : "morphs to (if HTML)"
 
 ```
