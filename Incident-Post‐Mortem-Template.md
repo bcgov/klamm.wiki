@@ -13,7 +13,9 @@
 
 ## Incident Summary
 
-**Brief Description**: The incident began when the Redis master pod failed to write to its Append-Only File (AOF) due to insufficient disk space on its assigned persistent volume. The `# Fail to fsync the AOF file: No space left on device` error in the Redis logs indicates that the underlying storage was full, preventing Redis from flushing buffered write operations to disk. Redis relies on `fsync` to persist data. When this operation failed, Redis entered an unrecoverable state, leading to its process termination. In OpenShift, this caused the Redis container to crash. Upon restart attempts, the Redis instance tried to load the existing AOF file to recover its dataset, but because the AOF was not cleanly written due to the disk space issue, it became corrupted, which resulted in an "invalid byte sequence" error. Redis could not parse this corrupted file, leading to repeated container crashes and preventing the pod from becoming ready. This continuous failure of the Redis pod disrupted the cache functionality, causing our queue workers to time out as they could not access the required Redis services.
+**Brief Description**: On July 9, 2025, the Klamm Cache Redis cluster experienced a critical outage. The incident was initiated by a large spike in I/O operations from a Klamm Laravel worker, which consequently led to a significant increase in Redis cache requests. This surge in activity rapidly filled the Redis master's persistent volume, resulting in a "Fail to fsync the AOF file: No space left on device" error.
+
+This primary failure subsequently caused a secondary issue where the Append-Only File (AOF) developed an "invalid byte sequence" due to Redis being unable to complete writes gracefully to the full disk. When the Redis container attempted to restart and load this corrupted AOF, it failed to parse the invalid data, resulting in a persistent crash loop for the pod. This prolonged outage of the Redis cache then led to queue worker timeouts, severely impacting dependent services.
 
 **Business/User Impact**: Klamm prod was completely unavailable for about 30 minutes during non-working hours. Data loss resulted from reinstallation of PVC.
 
@@ -31,14 +33,17 @@ Provide a chronological list of events with precise timestamps.
 
 **What Happened?** 
 
-The Append Only File (AOF) in Klamm application's Redis cache is a persistence mechanism that logs every write operation received by the server exhausted the available memory on the mounted volume. For a Redis AOF file to grow beyond 50MiB, it means a significant number of write operations have been recorded without sufficient compaction or "rewriting."
+The incident began when the Redis master pod failed to write to its Append-Only File (AOF) due to insufficient disk space on its assigned persistent volume. The `# Fail to fsync the AOF file: No space left on device` error in the Redis logs indicates that the underlying storage was full, preventing Redis from flushing buffered write operations to disk. Redis relies on `fsync` to persist data. When this operation failed, Redis entered an unrecoverable state, leading to its process termination. In OpenShift, this caused the Redis container to crash. Upon restart attempts, the Redis instance tried to load the existing AOF file to recover its dataset, but because the AOF was not cleanly written due to the disk space issue, it became corrupted, which resulted in an "invalid byte sequence" error. Redis could not parse this corrupted file, leading to repeated container crashes and preventing the pod from becoming ready. This continuous failure of the Redis pod disrupted the cache functionality, causing our queue workers to time out as they could not access the required Redis services.
 
 **Why Did it Happen?** 
 
-  * **Why 1**: A spike of I/O operations from Klamm Lavarvel worker led to a spike in Redis cache requests.
-  * **Why 2**: AOF attempted to append operations, but the underlying PVC was at capacity. Redis encounters errors when trying to write to the AOF. A full disk prevents Redis from properly executing BGREWRITEAOF (as it needs space for the temporary rewritten file).
-  * **Why 3**: 
-  * **Why 4**: 
+1. Unexpected Workload Surge: A large, unforeseen spike in I/O operations from a Klamm Laravel worker led to an excessive volume of Redis cache requests.
+
+1. Insufficient Persistent Volume Capacity: The persistent volume allocated to the Redis master was not adequately sized to handle the rapid AOF growth triggered by the workload spike, resulting in disk space exhaustion.
+
+1. AOF Corruption due to Disk Full Condition: The AOF file became corrupted as a direct consequence of Redis being unable to perform complete and reliable fsync operations to a full disk. This left the AOF in an inconsistent state, leading to the "invalid byte sequence" error on subsequent startup attempts.
+
+
 
 **Contributing Factors**:
 
