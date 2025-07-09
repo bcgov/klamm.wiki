@@ -2,12 +2,12 @@
 
 ## Incident Post-Mortem: Klamm redis cache 
 
-**Incident ID**: [Unique Incident ID, e.g., INC-YYYY-MM-DD-XXX]
-**Date of Incident**: [YYYY-MM-DD]
-**Time of Incident (Start - End)**: [HH:MM UTC/PDT] - [HH:MM UTC/PDT]
-**Affected Systems/Services**: Redis Cluster on OpenShift, Klamm application
-**Incident Lead/Responder(s)**: Klamm team
-**Severity Level**: Critical
+* **Incident ID**: [Unique Incident ID, e.g., INC-YYYY-MM-DD-XXX]
+* **Date of Incident**: [YYYY-MM-DD]
+* **Time of Incident (Start - End)**: [HH:MM UTC/PDT] - [HH:MM UTC/PDT]
+* **Affected Systems/Services**: Redis Cluster on OpenShift, Klamm application
+* **Incident Lead/Responder(s)**: Klamm team
+* **Severity Level**: Critical
 
 -----
 
