@@ -1,6 +1,6 @@
 -----
 
-## Incident Post-Mortem: Klamm redis cache 
+## Incident Post-Mortem: Klamm Redis cache failure
 
 * **Incident ID**: [Unique Incident ID, e.g., INC-YYYY-MM-DD-XXX]
 * **Date of Incident**: [YYYY-MM-DD]
