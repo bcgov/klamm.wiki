@@ -1,5 +1,5 @@
 
-Category | V1 - v1-klamm-form-template-schema.json | V2 - v2-klamm-form-template-schema.json
+Category | Schema Version 1.0 | Schema Version 2.0
 -- | -- | --
 form_id / formId | Required string, maps to Forms.forms_id. | Required string, maps to Forms.forms_id.
 title / formTitle | Required string, maps to Forms.form_title. | Required string, maps to Forms.form_title.
