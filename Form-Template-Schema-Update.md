@@ -6,7 +6,7 @@ form_id / formId | Required string, maps to Forms.forms_id. | Required string, m
 title / formTitle | Required string, maps to Forms.form_title. | Required string, maps to Forms.form_title.
 ministry_id / ministryId | Optional integer or null, maps to Forms.ministry_id. | Optional integer or null, maps to Forms.ministry_id.
 deployed_to | Optional string or null, describes deployment target. | Removed in V2. Deployment information is now under the deployments array.
-dataSources | Optional array of objects with name (string), describes data sources. | Removed in V2. No direct equivalent; data binding is now defined per form field via dataBinding object.
+dataSources | Optional array of objects with name (string), describes data sources. | To be upd
 data | Required object with a required items array of containerElement, groupElement, or fieldElement. Represents the main content structure. | Required array of formElement (polymorphic types like textInputFormElement, checkboxInputFormElement, etc.). Represents the root elements of the form structure.
 baseElementProperties | Definition for common properties: id (string), conditions (array of objects), webStyles (object), pdfStyles (object). | Replaced by baseFormElement in V2.
 containerElement | Defines a container with type: "container", id, and containerItems (array of groupElement or fieldElement). | Replaced by containerFormElement in V2. V2's containerFormElement also includes containerType, collapsible, collapsedByDefault, and elements (array of formElement).
