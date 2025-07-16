@@ -1,4 +1,4 @@
-## Klamm Form Template Schema (v2.1.0)
+## Klamm Form Template Schema
 
 ```json
 {
