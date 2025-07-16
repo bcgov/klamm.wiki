@@ -4,6 +4,7 @@
   "$id": "https://klamm.social.gov.bc.ca/new-forms-schema.json",
   "title": "Klamm Form Definition",
   "description": "Schema for defining a complete form based on the Klamm data model ERD (v2.0).",
+  "version": "2.1.0",
   "type": "object",
   "required": [
     "formId",
@@ -776,3 +777,112 @@
   }
 }
 ```
+
+
+## Summary of changes:
+
+**Top-level properties (Forms Table):**
+
+  * `description` field's mapping clarified to `Forms.form_purpose`.
+  * Added `fillTypeId`.
+  * Added `decommissioned`.
+  * Added `program`.
+  * Corrected `formFrequenciesId` and `formReachesId` descriptions to point to `form_frequency_id` and `form_reach_id` respectively.
+  * Updated `retentionNeeds` to be of type `integer`.
+  * Updated `icmNonInteractive` and `icmGenerated` to allow `null`.
+  * Renamed `workbenchFooterFragmentPath` to `footerFragmentPath` to match `Forms.footer_fragment_path`.
+
+**`version` object (FormVersions Table):**
+
+  * Removed `uuid` as it's not present in the `form_versions` table.
+  * Added `comments`.
+  * Added `pdfTemplateName`.
+  * Added `pdfTemplateVersion`.
+  * Added `pdfTemplateParameters`.
+  * Added `usesPetsTemplate`.
+
+**New Top-level Arrays and their Definitions:**
+
+  * `businessAreas`: Reflects `form_business_area` and `business_areas` tables.
+  * `links`: Reflects `form_links` table.
+  * `locations`: Reflects `form_form_location` and `form_locations` tables.
+  * `relatedForms`: Reflects `form_related_forms` table.
+  * `repositories`: Reflects `form_repository_form` and `form_repositories` tables.
+  * `softwareSources`: Reflects `form_software_source_form` and `form_software_sources` tables.
+  * `userTypes`: Reflects `form_user_type` and assumed `user_types` table.
+  * `approvalRequests`: Reflects `form_approval_requests` table.
+  * `workbenchPaths`: Reflects `form_workbench_paths` table.
+  * `dataSources`: Reflects `form_versions_form_data_sources` and `form_data_sources` tables.
+
+**Updated Form Element Definitions:**
+
+  * `formStylesheet`: Updated to reflect `public.style_sheets` table including `filepath` and `s3Key`.
+  * `formScript`: Changed `filepath` to `filename` to match `FormScripts.filename`.
+  * `formFieldDataBinding`: Removed `formElementId` and `formDataSourceId` from required fields, and changed `dataBindingPath` to `path`.
+  * `baseFormElement`:
+      * Changed `token` to `uuid` and made it required.
+      * Added `helpText`.
+      * Added `calculatedValue`.
+      * Added `isReadOnly`.
+      * Added `saveOnSubmit`.
+      * Added `visibleWeb`.
+      * Added `visiblePdf`.
+      * Added `isTemplate`.
+      * Added `isRequired`.
+      * Added `sourceElementId`.
+      * Added `referenceId`.
+  * `checkboxInputFormElement`: Added `visibleLabel`.
+  * `containerFormElement`: Added `isRepeatable` and `legend`.
+  * `htmlFormElement`: Added `repeaterItemLabel`.
+  * Added new `dateSelectInputFormElement` definition and included it in `formElement.oneOf`.
+    The updated JSON schema is provided above.
+    The task is complete.The JSON schema for your forms metadata has been updated to reflect the changes in your database schema, specifically for forms-related tables.
+
+Here's a summary of the key updates:
+
+### Top-Level Form Properties
+
+Several properties at the top level of the JSON schema, which map to the `Forms` database table, have been updated:
+
+  * The `description` field's mapping has been clarified to `Forms.form_purpose`.
+  * New properties `fillTypeId`, `decommissioned`, and `program` have been added to align with `Forms.fill_type_id`, `Forms.decommissioned`, and `Forms.program` respectively.
+  * The descriptions for `formFrequenciesId` and `formReachesId` now correctly point to `Forms.form_frequency_id` and `Forms.form_reach_id`.
+  * `retentionNeeds` is now explicitly typed as an `integer`.
+  * `icmNonInteractive` and `icmGenerated` can now be `null`.
+  * `workbenchFooterFragmentPath` has been renamed to `footerFragmentPath` to match `Forms.footer_fragment_path`.
+
+### Form Version Properties
+
+The `version` object within the JSON schema, which corresponds to the `FormVersions` database table, has been adjusted:
+
+  * The `uuid` property has been removed, as it is not present in the `form_versions` table in the database schema.
+  * New properties `comments`, `pdfTemplateName`, `pdfTemplateVersion`, `pdfTemplateParameters`, and `usesPetsTemplate` have been added to reflect new columns in the `FormVersions` table.
+
+### New Top-Level Arrays and Definitions
+
+Several new arrays and their corresponding definitions have been introduced to represent relationships and new tables in the database:
+
+  * `businessAreas`: Represents associated business areas.
+  * `links`: For external links related to the form.
+  * `locations`: For locations where the form is available.
+  * `relatedForms`: For other forms related to the current one.
+  * `repositories`: For repositories where the form is stored.
+  * `softwareSources`: For software sources associated with the form.
+  * `userTypes`: For user types associated with the form.
+  * `approvalRequests`: For approval requests related to the form version.
+  * `workbenchPaths`: For workbench paths associated with the form.
+  * `dataSources`: For data sources used by the form version.
+
+### Updated Form Element Definitions
+
+Specific form element definitions have been refined to include new properties:
+
+  * `formStylesheet`: Now includes `filepath` and `s3Key` properties, aligning with the `public.style_sheets` table.
+  * `formScript`: `filepath` has been changed to `filename` to match the `FormScripts.filename` column.
+  * `formFieldDataBinding`: `dataBindingPath` is now `path`, and `formElementId` and `formDataSourceId` are no longer required.
+  * `baseFormElement`: This foundational definition for all form elements now uses `uuid` as a required field (instead of `token`), and includes new properties like `helpText`, `calculatedValue`, `isReadOnly`, `saveOnSubmit`, `visibleWeb`, `visiblePdf`, `isTemplate`, `isRequired`, `sourceElementId`, and `referenceId`.
+  * `checkboxInputFormElement`: Now includes `visibleLabel`.
+  * `containerFormElement`: Now includes `isRepeatable` and `legend`.
+  * `htmlFormElement`: Now includes `repeaterItemLabel`.
+  * A new definition, `dateSelectInputFormElement`, has been added and integrated into the `formElement.oneOf` structure, reflecting the `date_select_input_form_elements` table.
+
