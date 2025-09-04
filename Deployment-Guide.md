@@ -1,5 +1,5 @@
 ## **Overview**
-Klamm is a Laravel/Filament-based web application developed by SDPR to serve as a metadata dictionary. It provides both a management console and an API interface to catalogue, manage, and programmatically utilize structured data across AMP workstreams. This deployment guide outlines the steps and best practices for deploying changes to Klamm. 
+Klamm is a Laravel/Filament-based web application developed by SDPR to serve as a metadata dictionary. It provides both a management console and an API interface to catalogue, manage and structured data across ISD Data and Architecture workstreams. This deployment guide outlines the steps and best practices for deploying changes to Klamm. 
 
 ## **References**
 - [Klamm Repository](https://github.com/bcgov/klamm)
