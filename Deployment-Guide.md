@@ -15,14 +15,14 @@ Klamm is a Laravel/Filament-based web application developed by SDPR to serve as 
 
 ### **2. Pull Request to `dev`**
 - Open a PR into `dev`.
-- Tag a reviewer (Will or Bryson).
+- Tag a Reviewer on the Klamm team.
 - Expect review within 24 hours.
 
 #### **Review Outcomes**
 - **Type 1**: Clear issue to fix.
-- **Type 2**: Recommended change (pickaxe/pushpin).
+- **Type 2**: Recommended change.
 - **Type 3**: Fundamental/breaking change.
-- Reviewer comments may use emoji shorthand: Code Review Emoji Guide
+- Reviewer comments may use emoji shorthand: [Code Review Emoji Guide](https://github.com/erikthedeveloper/code-review-emoji-guide)
 
 ### **3. Merge to `dev`**
 - Once approved, merge your PR.
@@ -69,5 +69,5 @@ Klamm is a Laravel/Filament-based web application developed by SDPR to serve as 
 ## **Best Practices**
 - Always test thoroughly in dev before promoting to main.
 - Keep PRs focused and well-documented.
-- Use the Klamm wiki and KB for guidance on data modeling and usage.
+- Use the [Klamm Development Wiki](https://github.com/bcgov/klamm/wiki) and [Klamm Wiki Article](https://knowledge.social.gov.bc.ca/klamm) for guidance on data modeling and usage.
 - Coordinate with other teams if your changes affect shared data structures.
