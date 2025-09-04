@@ -31,6 +31,7 @@ Klamm is a Laravel/Filament-based web application developed by SDPR to serve as 
 ### **4. Run Migrations (if applicable)**
 - Connect to the **dev pod**.
 - Run Laravel database migrations manually:
+
   ```bash
   php artisan migrate
   ```
@@ -54,6 +55,7 @@ Klamm is a Laravel/Filament-based web application developed by SDPR to serve as 
 ### **9. Run Production Migrations (if applicable)**
 - Connect to the **production pod**.
 - Run Laravel migrations manually:
+
   ```bash
   php artisan migrate
   ```
@@ -69,7 +71,3 @@ Klamm is a Laravel/Filament-based web application developed by SDPR to serve as 
 - Keep PRs focused and well-documented.
 - Use the Klamm wiki and KB for guidance on data modeling and usage.
 - Coordinate with other teams if your changes affect shared data structures.
-
----
-
-Would you like this formatted into a downloadable PDF or Markdown file for your team? I can also help you create a visual flowchart or checklist version if that would be useful.
