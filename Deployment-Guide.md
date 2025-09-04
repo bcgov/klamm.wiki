@@ -2,7 +2,7 @@
 Klamm is a Laravel/Filament-based web application developed by SDPR to serve as a metadata dictionary. It provides both a management console and an API interface to catalogue, manage, and programmatically utilize structured data across AMP workstreams.
 
 ## **Access**
-- **Klamm Repository**: [](https://github.com/bcgov/klamm)
+- **Klamm Repository**: [Klamm Repo](https://github.com/bcgov/klamm)
 - **Knowledge Base Article**: [Klamm Wiki Article](https://knowledge.social.gov.bc.ca/klamm)
 
 ---
