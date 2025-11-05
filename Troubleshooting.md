@@ -17,3 +17,6 @@ sudo apt install -y php8.3-pdo php8.3-mbstring php8.3-xml php8.3-curl php8.3-zip
 
 ## No permissions for Port 80
 `net stop http`
+
+## Activity log error
+`sail root-shell` then `composer install`
